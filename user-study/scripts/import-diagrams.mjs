@@ -22,7 +22,8 @@
 //                     difficulty and label (dealt in manifest order); each participant gets
 //                     the next unused set, so no diagram goes to two participants
 //   --review          review mode: reviewers see model_call and model_scores and give a final good/bad
-//                     call; with --sets the sets may differ by one diagram (dealt by difficulty and call)
+//                     call; no sets: everyone works from one pool and gets the diagrams nobody has
+//                     rated yet, as many as they like
 //   --mode M          demo | research (default: current value)
 //   --id ID           catalog id; change it for each real study round
 //   --title T         study title
@@ -145,20 +146,16 @@ export function buildCatalog(rows, { manifestDir, settings }) {
       ...(label ? { label, defects: row.defects?.trim() ?? '' } : {}), ...(model ? { model } : {}) });
   });
   const catalog = { ...settings, diagrams };
+  if (catalog.order === 'pool') {
+    if (diagrams.some(d => !d.model)) throw new Error('Every diagram in review mode needs a model_call.');
+    catalog.sampleSize = diagrams.length;
+    const counts = Object.fromEntries(LEVELS.map(level => [level, diagrams.filter(d => d.difficulty === level).length]));
+    return { catalog, copies, counts };
+  }
   if (catalog.order === 'sets') {
     const sets = catalog.sets;
     const counts = Object.fromEntries(LEVELS.map(level => [level, diagrams.filter(d => d.difficulty === level).length]));
     if (!Number.isInteger(sets) || sets < 1) throw new Error('--sets must be a positive integer.');
-    if (catalog.task === 'review') {
-      // Deal each difficulty and call group in turn, continuing round the sets, so set sizes differ by at most one.
-      let next = 0;
-      for (const level of LEVELS) for (const call of ['bad', 'good']) {
-        for (const d of diagrams.filter(d => d.difficulty === level && d.model?.call === call)) d.set = next++ % sets + 1;
-      }
-      if (diagrams.some(d => !d.set)) throw new Error('Every diagram in review mode needs a model_call.');
-      catalog.sampleSize = Math.ceil(diagrams.length / sets);
-      return { catalog, copies, counts };
-    }
     if (LEVELS.some(level => counts[level] % sets)) {
       throw new Error(`${sets} sets need each difficulty count to be a multiple of ${sets}; the manifest has easy=${counts.easy}, medium=${counts.medium}, hard=${counts.hard}.`);
     }
@@ -216,12 +213,13 @@ function main() {
     title: options.title ?? current.title ?? 'Diagram Evaluation Study',
     mode,
     sampleSize: options.sampleSize !== undefined ? Number(options.sampleSize) : current.sampleSize ?? 24,
-    order: options.sets !== undefined ? 'sets' : options.fixedOrder ? 'fixed' : 'random',
+    order: options.review ? 'pool' : options.sets !== undefined ? 'sets' : options.fixedOrder ? 'fixed' : 'random',
     ...(options.sets !== undefined ? { sets: Number(options.sets) } : {}),
     ...(options.review ? { task: 'review' } : {}),
     difficultyNote: options.difficultyNote ?? current.difficultyNote ?? '',
   };
   if (options.sets !== undefined && options.fixedOrder) throw new Error('Use either --sets or --fixed-order, not both.');
+  if (options.review && (options.sets !== undefined || options.fixedOrder)) throw new Error('--review uses one pool; drop --sets and --fixed-order.');
   if (!ID_PATTERN.test(settings.id)) throw new Error('--id may only use letters, digits, ".", "_" and "-".');
 
   const manifestPath = resolve(options.manifest);
@@ -233,8 +231,10 @@ function main() {
   const newImages = copies.filter(copy => !existsSync(resolve(imageDir, copy.name)));
   const summary = [
     `${catalog.diagrams.length} diagrams: easy=${counts.easy}, medium=${counts.medium}, hard=${counts.hard}.`,
-    (catalog.order === 'sets'
-      ? (catalog.task === 'review' ? `${catalog.sets} sets of ${catalog.sampleSize - 1} or ${catalog.sampleSize}; review mode.` : `${catalog.sets} sets of ${catalog.sampleSize} (${LEVELS.map(level => `${counts[level] / catalog.sets} ${level}`).join(', ')})`) + ' Each participant gets the next unused set.'
+    (catalog.order === 'pool'
+      ? 'Review mode, one pool: each person gets the diagrams nobody has rated yet, 10 at a time, for as long as they like.'
+      : catalog.order === 'sets'
+      ? `${catalog.sets} sets of ${catalog.sampleSize} (${LEVELS.map(level => `${counts[level] / catalog.sets} ${level}`).join(', ')}). Each participant gets the next unused set.`
       : catalog.order === 'fixed'
       ? `Every participant sees all ${catalog.diagrams.length}, in manifest order.`
       : `Each participant gets ${catalog.sampleSize}, balanced across difficulty.`) + ` Mode: ${catalog.mode}. Catalog id: ${catalog.id}.`,

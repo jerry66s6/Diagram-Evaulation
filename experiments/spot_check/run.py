@@ -12,7 +12,7 @@ High confidence: the rest. Their confidence is max(P(bad), 1 - P(bad)); the leas
 are low-confidence diagrams (ties broken by id), are reviewed too.
 
 Then, from user-study/ (see its README, "Review mode"):
-    node scripts/import-diagrams.mjs ../experiments/spot_check/review_manifest.csv --review --sets 76 --mode research --id low-confidence-review-v2
+    node scripts/import-diagrams.mjs ../experiments/spot_check/review_manifest.csv --review --mode research --id low-confidence-review-v3
 """
 import csv
 import json

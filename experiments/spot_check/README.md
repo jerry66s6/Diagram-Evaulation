@@ -37,7 +37,8 @@ P(bad) 0.146-0.291 (726 called good) and 0.713-0.854 (409 called bad).
 | High confidence, least confident | 1,135 | all | 17 | 5 |
 | High confidence, the rest | 3,730 | no | 60 | 4 |
 
-**2,270 diagrams are reviewed**, in 76 sets of 29 or 30.
+**2,270 diagrams are reviewed**, from one pool: each reviewer gets the diagrams nobody has rated yet, 10 at a time, for
+as long as they like.
 
 ## Files
 

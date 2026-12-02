@@ -14,15 +14,16 @@ for(const d of config.diagrams){
   if(digest!==d.sha256)throw new Error(`Image hash changed for ${d.id}; update the catalog intentionally.`);
   if(hashes.has(digest))throw new Error(`Duplicate image content at ${d.id}`);hashes.add(digest);
 }
-// Review mode: sets may differ by one diagram and are dealt by difficulty and call, not balanced by difficulty.
-const review=config.task==='review';
 if(config.order==='sets'){
   for(let set=1;set<=config.sets;set++){
     const items=config.diagrams.filter(d=>d.set===set);
-    if(review?items.length<config.sampleSize-1||items.length>config.sampleSize:items.length!==config.sampleSize)throw new Error(`Set ${set} has ${items.length} diagrams, not ${config.sampleSize}.`);
+    if(items.length!==config.sampleSize)throw new Error(`Set ${set} has ${items.length} diagrams, not ${config.sampleSize}.`);
     const counts=['easy','medium','hard'].map(level=>items.filter(d=>d.difficulty===level).length);
-    if(!review&&Math.max(...counts)-Math.min(...counts)>1)throw new Error(`Set ${set} is unbalanced: ${counts.join('/')}.`);
+    if(Math.max(...counts)-Math.min(...counts)>1)throw new Error(`Set ${set} is unbalanced: ${counts.join('/')}.`);
   }
   if(config.diagrams.some(d=>!(d.set>=1&&d.set<=config.sets)))throw new Error('Every diagram needs a set.');
+}else if(config.order==='pool'){
+  // Review mode: one pool, handed out as people go; every diagram needs the pipeline's call and scores.
+  if(config.task!=='review'||config.diagrams.some(d=>!d.model))throw new Error('A pool catalog is for review mode: every diagram needs model_call and model_scores.');
 }else if(config.order!=='fixed')balancedAssignment(config.diagrams,config.sampleSize);
-console.log(`Catalog verified: ${config.diagrams.length} unique images, ${config.order==='sets'?`${config.sets} disjoint sets of ${config.sampleSize}`:config.order==='fixed'?`all ${config.diagrams.length} in fixed order`:`${config.sampleSize} per session`}, ${config.mode} mode.`);
+console.log(`Catalog verified: ${config.diagrams.length} unique images, ${config.order==='pool'?'one review pool':config.order==='sets'?`${config.sets} disjoint sets of ${config.sampleSize}`:config.order==='fixed'?`all ${config.diagrams.length} in fixed order`:`${config.sampleSize} per session`}, ${config.mode} mode.`);

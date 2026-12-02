@@ -56,17 +56,27 @@ A second use of the same site, deployed separately (`npm run deploy:cloudflare -
 disagree with and give a **final call, good or bad**; a diagram is done when it has a final call. The dataset labels
 are not in the catalog and are never shown.
 
+There are no sets: everyone works from **one pool**. Each person gets the next 10 diagrams nobody has rated yet (in an
+order of their own, so two people at once rarely meet the same one) and, on finishing them, the next 10, for as long as
+they like. Nothing is submitted or locked; the same browser comes back to where it stopped. A diagram leaves the pool
+once anyone saves a rating for it.
+
 ```bash
 python3 ../experiments/spot_check/run.py   # writes ../experiments/spot_check/review_manifest.csv (2,270 diagrams)
 cp config/study.json config/study.human-300.json   # keep the 300-diagram study catalog (both are git-ignored)
-node scripts/import-diagrams.mjs ../experiments/spot_check/review_manifest.csv --review --sets 76 --mode research \
-  --id low-confidence-review-v2 --title "Low-Confidence Review" --difficulty-note "Difficulty from diagrams/data.csv; used only to deal the sets."
+node scripts/import-diagrams.mjs ../experiments/spot_check/review_manifest.csv --review --mode research \
+  --id low-confidence-review-v3 --title "Low-Confidence Review" --difficulty-note "Difficulty from diagrams/data.csv."
 ```
 
-`--review` reads `model_call` and `model_scores` from the manifest; with `--sets` the sets may differ by one diagram
-(76 sets of 29 or 30, dealt by difficulty and our call). The final call is stored in the `verdict` column added by
-`drizzle/0002_review_verdict.sql` (applied by the deploy script; apply it once to an existing local database). The CSV
-export adds `model_call`, `judge_<dimension>` and `verdict` next to the reviewer's 13 scores.
+`--review` reads `model_call` and `model_scores` from the manifest and makes the catalog one pool (`"order": "pool"`).
+The final call is stored in the `verdict` column added by `drizzle/0002_review_verdict.sql` (applied by the deploy
+script; apply it once to an existing local database). In review mode the CSV export has one row per rating a person
+saved, with `model_call`, `judge_<dimension>` and `verdict` next to the reviewer's 13 scores; "Diagrams with a final
+call" keeps the finished ones.
+
+The first version (`low-confidence-review-v2`) dealt the diagrams into 76 fixed sets. Its two sessions, 32 ratings, were
+moved to v3 with `UPDATE study_sessions SET study_version='<v3 version>', submitted_at=NULL WHERE
+study_version='<v2 version>'`, so they count in the pool and their browser carries on.
 
 ## Run locally
 
