@@ -40,11 +40,32 @@ P(bad) 0.146-0.291 (726 called good) and 0.713-0.854 (409 called bad).
 **2,270 diagrams are reviewed**, from one pool: each reviewer gets the diagrams nobody has rated yet, 10 at a time, for
 as long as they like.
 
+## After the check
+
+All 2,270 reviewed diagrams got a final call. The final call of every dataset diagram is the reviewer's where reviewed,
+and our call for the 3,730 not reviewed (`after_check.py`):
+
+| Part | Diagrams | Our call good | Final good | Good -> bad | Bad -> good |
+|---|---:|---:|---:|---:|---:|
+| Low confidence | 1,135 | 299 | 492 | 73 | 266 |
+| High confidence, least confident | 1,135 | 726 | 656 | 134 | 64 |
+| High confidence, not reviewed | 3,730 | 2,226 | 2,226 | - | - |
+| **All** | **6,000** | 3,251 | **3,374** | 207 | 330 |
+
+The review changed 30% of the low-confidence calls and 17% of the least confident high-confidence ones. The 3,374 good
+images are copied to `diagrams/after_check_good_images/` (not in git, like the rest of `diagrams/`).
+
+```bash
+python3 experiments/spot_check/after_check.py   # needs review_export.csv, the site's CSV export ("Everything saved")
+```
+
 ## Files
 
 - `spot_check.csv`: the 2,270 reviewed diagrams with their part, P(bad), our call and the 13 judge scores.
 - `band.json`: qhat, the band, the high-confidence limit, and the counts above.
 - `review_manifest.csv` (git-ignored): the same diagrams with image path and caption, for the site's importer.
+- `after_check.csv`: all 6,000 diagrams with part, P(bad), our call, whether reviewed, and the final call.
+- `review_export.csv` (git-ignored, it names the reviewer): the review site's export.
 
 ## Limits
 
