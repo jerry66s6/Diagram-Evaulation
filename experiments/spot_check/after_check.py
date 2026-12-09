@@ -1,6 +1,6 @@
 """The good images after the spot check: every dataset diagram whose final call is good, copied into one folder.
 
-    python3 experiments/spot_check/after_check.py   # after_check.csv, and diagrams/after_check_good_images/ (not in git)
+    python3 experiments/spot_check/after_check.py   # after_check.csv; diagrams/after_check_good_images/ and its .zip (not in git)
 
 The final call is the reviewer's for the 2,270 reviewed diagrams, and the pipeline's own call for the 3,730 high-confidence
 ones not reviewed. Reads review_export.csv, the review site's CSV export ("Everything saved"; not in git, it names the
@@ -44,6 +44,15 @@ OUT.mkdir()
 good = [r for r in rows if r["final_call"] == "good"]
 for r in good:
     shutil.copy2(ROOT / "diagrams" / r["image"], OUT / Path(r["image"]).name)
+# A list to go with the images: who made the final call, the caption, and the figure's source and license.
+with open(OUT / "good_images.csv", "w", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["id", "file", "difficulty", "checked_by", "caption", "source_id", "title", "license", "link"])
+    for r in good:
+        d = data[r["id"]]
+        w.writerow([r["id"], Path(r["image"]).name, r["difficulty"], "person" if r["reviewed"] == "yes" else "pipeline",
+                    d["caption"], d["source_id"], d["title"], d["license"], d["link"]])
+shutil.make_archive(str(OUT), "zip", OUT.parent, OUT.name)  # diagrams/after_check_good_images.zip, to send as one file
 
 print(f"{len(good)} good images in {OUT.relative_to(ROOT)}")
 for name in ("low confidence", "high confidence, least confident", "high confidence, not reviewed"):
