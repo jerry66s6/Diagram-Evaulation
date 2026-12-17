@@ -53,9 +53,10 @@ and our call for the 3,730 not reviewed (`after_check.py`):
 | **All** | **6,000** | 3,251 | **3,374** | 207 | 330 |
 
 The review changed 30% of the low-confidence calls and 17% of the least confident high-confidence ones. The 3,374 good
-images are copied to `diagrams/after_check_good_images/` with `good_images.csv` (who made the final call, caption, source,
-license, link), and zipped as `diagrams/after_check_good_images.zip` to send as one file (neither in git, like the rest
-of `diagrams/`).
+images are copied to `diagrams/after_check_good_images/`. The **1,148** of them the reviewer checked and called good
+(492 low confidence, 656 least confident high confidence) are also copied to `diagrams/spot_checked_good_images/` and
+zipped as `diagrams/spot_checked_good_images.zip`, to send as one file. Each folder has `good_images.csv` (who made the
+final call, caption, source, license, link). None of this is in git, like the rest of `diagrams/`.
 
 ```bash
 python3 experiments/spot_check/after_check.py   # needs review_export.csv, the site's CSV export ("Everything saved")
