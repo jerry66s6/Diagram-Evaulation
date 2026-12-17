@@ -1,6 +1,9 @@
-"""The good images after the spot check: every dataset diagram whose final call is good, copied into one folder.
+"""The good images after the spot check, copied into folders (not in git, like the rest of diagrams/):
 
-    python3 experiments/spot_check/after_check.py   # after_check.csv; diagrams/after_check_good_images/ and its .zip (not in git)
+    python3 experiments/spot_check/after_check.py   # after_check.csv, and the two folders below
+
+- diagrams/after_check_good_images/: every dataset diagram whose final call is good (3,374).
+- diagrams/spot_checked_good_images/ and its .zip: only the reviewed diagrams the reviewer called good (1,148), to send.
 
 The final call is the reviewer's for the 2,270 reviewed diagrams, and the pipeline's own call for the 3,730 high-confidence
 ones not reviewed. Reads review_export.csv, the review site's CSV export ("Everything saved"; not in git, it names the
@@ -12,7 +15,6 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-OUT = ROOT / "diagrams" / "after_check_good_images"
 
 data = {r["id"]: r for r in csv.DictReader(open(ROOT / "diagrams" / "data.csv"))}
 part = {r["id"]: r["part"] for r in csv.DictReader(open(HERE / "spot_check.csv"))}
@@ -38,23 +40,29 @@ with open(HERE / "after_check.csv", "w", newline="") as f:
     w.writeheader()
     w.writerows(rows)
 
-if OUT.exists():
-    shutil.rmtree(OUT)
-OUT.mkdir()
-good = [r for r in rows if r["final_call"] == "good"]
-for r in good:
-    shutil.copy2(ROOT / "diagrams" / r["image"], OUT / Path(r["image"]).name)
-# A list to go with the images: who made the final call, the caption, and the figure's source and license.
-with open(OUT / "good_images.csv", "w", newline="") as f:
-    w = csv.writer(f)
-    w.writerow(["id", "file", "difficulty", "checked_by", "caption", "source_id", "title", "license", "link"])
-    for r in good:
-        d = data[r["id"]]
-        w.writerow([r["id"], Path(r["image"]).name, r["difficulty"], "person" if r["reviewed"] == "yes" else "pipeline",
-                    d["caption"], d["source_id"], d["title"], d["license"], d["link"]])
-shutil.make_archive(str(OUT), "zip", OUT.parent, OUT.name)  # diagrams/after_check_good_images.zip, to send as one file
+def copy_out(name, chosen, zip_it=False):
+    """Copy the chosen images to diagrams/<name>/ with a list: who made the final call, caption, source and license."""
+    out = ROOT / "diagrams" / name
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir()
+    for r in chosen:
+        shutil.copy2(ROOT / "diagrams" / r["image"], out / Path(r["image"]).name)
+    with open(out / "good_images.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["id", "file", "difficulty", "checked_by", "caption", "source_id", "title", "license", "link"])
+        for r in chosen:
+            d = data[r["id"]]
+            w.writerow([r["id"], Path(r["image"]).name, r["difficulty"], "person" if r["reviewed"] == "yes" else "pipeline",
+                        d["caption"], d["source_id"], d["title"], d["license"], d["link"]])
+    if zip_it:
+        shutil.make_archive(str(out), "zip", out.parent, out.name)  # diagrams/<name>.zip, to send as one file
+    print(f"{len(chosen)} good images in {out.relative_to(ROOT)}{' and its .zip' if zip_it else ''}")
 
-print(f"{len(good)} good images in {OUT.relative_to(ROOT)}")
+
+good = [r for r in rows if r["final_call"] == "good"]
+copy_out("after_check_good_images", good)
+copy_out("spot_checked_good_images", [r for r in good if r["reviewed"] == "yes"], zip_it=True)
 for name in ("low confidence", "high confidence, least confident", "high confidence, not reviewed"):
     p = [r for r in rows if r["part"] == name]
     print(f"  {name}: {len(p)} diagrams, our call good {sum(r['our_call'] == 'good' for r in p)}, "
