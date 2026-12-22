@@ -3,7 +3,8 @@
     python3 experiments/spot_check/after_check.py   # after_check.csv, and the two folders below
 
 - diagrams/after_check_good_images/: every dataset diagram whose final call is good (3,374).
-- diagrams/spot_checked_good_images/ and its .zip: only the reviewed diagrams the reviewer called good (1,148), to send.
+- diagrams/spot_checked_good_images/ and its .zip: the dataset, 1,108 original figures (no inserted errors) that the review
+  called good, to send.
 
 The final call is the reviewer's for the 2,270 reviewed diagrams, and the pipeline's own call for the 3,730 high-confidence
 ones not reviewed. Reads review_export.csv, the review site's CSV export ("Everything saved"; not in git, it names the
@@ -62,7 +63,7 @@ def copy_out(name, chosen, zip_it=False):
 
 good = [r for r in rows if r["final_call"] == "good"]
 copy_out("after_check_good_images", good)
-copy_out("spot_checked_good_images", [r for r in good if r["reviewed"] == "yes"], zip_it=True)
+copy_out("spot_checked_good_images", [r for r in good if r["reviewed"] == "yes" and data[r["id"]]["label"] == "positive"], zip_it=True)
 for name in ("low confidence", "high confidence, least confident", "high confidence, not reviewed"):
     p = [r for r in rows if r["part"] == name]
     print(f"  {name}: {len(p)} diagrams, our call good {sum(r['our_call'] == 'good' for r in p)}, "
