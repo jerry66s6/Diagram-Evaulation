@@ -1,0 +1,323 @@
+{
+ "all_13": {
+  "ours": {
+   "spearman": 0.81,
+   "mae": 1.425,
+   "off_target": 0.438
+  },
+  "bare": {
+   "spearman": 0.81,
+   "mae": 1.628,
+   "off_target": 0.595
+  },
+  "human": {
+   "spearman": 1.0,
+   "mae": 0.0,
+   "off_target": 0.407
+  },
+  "bare_minus_ours_95": {
+   "spearman": [
+    -0.032,
+    0.045
+   ],
+   "mae": [
+    0.102,
+    0.315
+   ],
+   "off_target": [
+    0.122,
+    0.19
+   ]
+  },
+  "per_dimension": {
+   "layout": {
+    "bare": {
+     "spearman": 0.695,
+     "mae": 2.26
+    },
+    "ours": {
+     "spearman": 0.615,
+     "mae": 1.55
+    }
+   },
+   "connectivity": {
+    "bare": {
+     "spearman": 0.729,
+     "mae": 1.26
+    },
+    "ours": {
+     "spearman": 0.543,
+     "mae": 1.56
+    }
+   },
+   "presence": {
+    "bare": {
+     "spearman": 0.582,
+     "mae": 1.33
+    },
+    "ours": {
+     "spearman": 0.766,
+     "mae": 0.74
+    }
+   },
+   "details": {
+    "bare": {
+     "spearman": 0.582,
+     "mae": 1.43
+    },
+    "ours": {
+     "spearman": 0.599,
+     "mae": 1.23
+    }
+   },
+   "legibility": {
+    "bare": {
+     "spearman": 0.658,
+     "mae": 1.71
+    },
+    "ours": {
+     "spearman": 0.736,
+     "mae": 1.39
+    }
+   },
+   "centering": {
+    "bare": {
+     "spearman": 0.266,
+     "mae": 1.58
+    },
+    "ours": {
+     "spearman": 0.238,
+     "mae": 1.76
+    }
+   },
+   "space_use": {
+    "bare": {
+     "spearman": 0.467,
+     "mae": 1.96
+    },
+    "ours": {
+     "spearman": 0.419,
+     "mae": 1.68
+    }
+   },
+   "color_consistency": {
+    "bare": {
+     "spearman": 0.617,
+     "mae": 1.09
+    },
+    "ours": {
+     "spearman": 0.509,
+     "mae": 0.742
+    }
+   },
+   "contrast": {
+    "bare": {
+     "spearman": 0.45,
+     "mae": 1.6
+    },
+    "ours": {
+     "spearman": 0.582,
+     "mae": 1.489
+    }
+   },
+   "alignment": {
+    "bare": {
+     "spearman": 0.41,
+     "mae": 1.57
+    },
+    "ours": {
+     "spearman": 0.431,
+     "mae": 1.5
+    }
+   },
+   "style_uniformity": {
+    "bare": {
+     "spearman": 0.613,
+     "mae": 1.79
+    },
+    "ours": {
+     "spearman": 0.484,
+     "mae": 1.483
+    }
+   },
+   "resolution": {
+    "bare": {
+     "spearman": 0.442,
+     "mae": 1.6
+    },
+    "ours": {
+     "spearman": 0.419,
+     "mae": 1.989
+    }
+   },
+   "canvas_fill": {
+    "bare": {
+     "spearman": 0.262,
+     "mae": 1.99
+    },
+    "ours": {
+     "spearman": 0.316,
+     "mae": 1.41
+    }
+   }
+  }
+ },
+ "clipscore": {
+  "spearman": 0.174,
+  "auc": 0.538,
+  "ours_minus_this_95": {
+   "spearman": [
+    0.462,
+    0.841
+   ],
+   "auc": [
+    0.222,
+    0.443
+   ]
+  }
+ },
+ "holistic": {
+  "spearman": 0.821,
+  "auc": 0.862,
+  "ours_minus_this_95": {
+   "spearman": [
+    -0.062,
+    0.068
+   ],
+   "auc": [
+    -0.058,
+    0.066
+   ]
+  }
+ },
+ "checklist": {
+  "spearman": 0.54,
+  "auc": 0.736,
+  "mae": 2.281,
+  "off_target": 0.412,
+  "dimension_correlation": 0.077,
+  "ours_minus_this_95": {
+   "spearman": [
+    0.143,
+    0.436
+   ],
+   "auc": [
+    0.031,
+    0.227
+   ],
+   "mae": [
+    -1.201,
+    -0.813
+   ],
+   "off_target": [
+    -0.038,
+    0.11
+   ],
+   "dimension_correlation": [
+    0.15,
+    0.334
+   ]
+  }
+ },
+ "bare": {
+  "spearman": 0.872,
+  "auc": 0.902,
+  "mae": 1.598,
+  "off_target": 0.588,
+  "dimension_correlation": 0.726,
+  "ours_minus_this_95": {
+   "spearman": [
+    -0.11,
+    0.008
+   ],
+   "auc": [
+    -0.084,
+    0.015
+   ],
+   "mae": [
+    -0.486,
+    -0.134
+   ],
+   "off_target": [
+    -0.218,
+    -0.054
+   ],
+   "dimension_correlation": [
+    -0.494,
+    -0.33
+   ]
+  }
+ },
+ "joint": {
+  "spearman": 0.889,
+  "auc": 0.915,
+  "mae": 1.436,
+  "off_target": 0.616,
+  "dimension_correlation": 0.696,
+  "ours_minus_this_95": {
+   "spearman": [
+    -0.135,
+    0.005
+   ],
+   "auc": [
+    -0.097,
+    0.005
+   ],
+   "mae": [
+    -0.312,
+    0.008
+   ],
+   "off_target": [
+    -0.235,
+    -0.092
+   ],
+   "dimension_correlation": [
+    -0.453,
+    -0.309
+   ]
+  }
+ },
+ "plain": {
+  "spearman": 0.855,
+  "auc": 0.858,
+  "mae": 1.312,
+  "off_target": 0.429,
+  "dimension_correlation": 0.292,
+  "ours_minus_this_95": {
+   "spearman": [
+    -0.082,
+    0.015
+   ],
+   "auc": [
+    -0.021,
+    0.05
+   ],
+   "mae": [
+    -0.11,
+    0.064
+   ],
+   "off_target": [
+    -0.036,
+    0.067
+   ],
+   "dimension_correlation": [
+    -0.031,
+    0.081
+   ]
+  }
+ },
+ "ours": {
+  "spearman": 0.827,
+  "auc": 0.87,
+  "mae": 1.294,
+  "off_target": 0.446,
+  "dimension_correlation": 0.317
+ },
+ "human": {
+  "spearman": 1.0,
+  "auc": 0.949,
+  "mae": 0.0,
+  "off_target": 0.446,
+  "dimension_correlation": 0.481
+ }
+}
