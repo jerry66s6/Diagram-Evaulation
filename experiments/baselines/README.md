@@ -19,8 +19,7 @@ python3 experiments/baselines/run.py compare     # results.json
 | plain | the first direct prompt of `../human_alignment` (d1), an earlier version of ours, not a baseline |
 | ours | the deployed judge (`../pipeline`) |
 
-All methods are compared with the human scores before they were updated (`../human_alignment`), the same reference for
-every method.
+All methods are compared with the human scores in `../human_alignment/human_ratings.json`.
 
 ## Results
 
@@ -29,26 +28,26 @@ error that score below 8.
 
 | Correctness (5 dimensions) | Overall | MAE per dimension | Off-target |
 |---|---:|---:|---:|
-| clipscore | 0.17 | - | - |
-| checklist | 0.54 | 2.28 | 0.41 |
-| bare | 0.87 | 1.60 | 0.59 |
-| joint | 0.89 | 1.44 | 0.62 |
-| holistic | 0.82 | - | - |
-| plain (d1) | 0.86 | 1.31 | 0.43 |
-| **ours** | 0.83 | **1.29** | 0.45 |
-| human raters | - | - | 0.45 |
+| clipscore | 0.20 | - | - |
+| checklist | 0.55 | 2.16 | 0.41 |
+| bare | 0.88 | 1.49 | 0.59 |
+| joint | 0.90 | 1.31 | 0.62 |
+| holistic | 0.83 | - | - |
+| plain (d1) | 0.88 | 1.15 | 0.43 |
+| **ours** | 0.86 | **1.13** | 0.45 |
+| human raters | - | - | 0.46 |
 
 | All 13 dimensions | Overall | MAE per dimension | Off-target |
 |---|---:|---:|---:|
-| bare | 0.81 | 1.63 | 0.60 |
-| **ours** | 0.81 | **1.42** | **0.44** |
+| bare | 0.81 | 1.59 | 0.60 |
+| **ours** | 0.81 | **1.36** | **0.44** |
 | human raters | - | - | 0.41 |
 
-- **Overall score:** every method that looks at the figure directly agrees with the raters (0.82-0.89); the differences
-  between them are within the bootstrap intervals. The checklist (0.54) and CLIPScore (0.17) are far behind.
+- **Overall score:** every method that looks at the figure directly agrees with the raters (0.83-0.90); the differences
+  between them are within the bootstrap intervals. The checklist (0.55) and CLIPScore (0.20) are far behind.
 - **Single dimensions:** with only the names, the five correctness scores rise and fall together (mean pairwise Spearman
-  0.73, raters 0.48) and 59% of the dimensions without an inserted error are flagged on modified diagrams (raters and ours
-  45%). On all 13 dimensions, ours is closer to the raters (MAE 1.42 vs 1.63, difference 0.10 to 0.31)
+  0.73, raters 0.49, ours 0.32) and 59% of the dimensions without an inserted error are flagged on modified diagrams
+  (raters 46%, ours 45%). On all 13 dimensions, ours is closer to the raters (MAE 1.36 vs 1.59, difference 0.12 to 0.33)
   and flags fewer untouched dimensions (44% vs 60%, difference 12 to 19 points).
 - **Cost:** 2,500 calls, about 3.8M input and 2.5M output tokens.
 

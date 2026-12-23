@@ -117,7 +117,7 @@ def score(workers):
     print({k: b.usage[k] + sum(o.usage[k] for o in others) for k in b.usage})
 
 
-def all_dimensions(ids, first, draws):
+def all_dimensions(ids, people, draws):
     """The names-only baseline and our judges on all 13 dimensions."""
     import numpy as np
     from scipy.stats import spearmanr
@@ -125,10 +125,10 @@ def all_dimensions(ids, first, draws):
     rows, dims = pipeline.test_rows(), pipeline.DIMENSIONS
     X = {"ours": pipeline.judge_scores(rows, tuned=True),
          "bare": np.array([[json.load(open(RESULTS / i / f"bare_{k}.json"))["score"] for k in dims] for i in ids], float),
-         "human": np.array([[first[i]["scores"][k] for k in dims] for i in ids], float)}
-    modified = np.array([first[i]["label"] == "negative" for i in ids])
+         "human": np.array([[people[i]["scores"][k] for k in dims] for i in ids], float)}
+    modified = np.array([people[i]["label"] == "negative" for i in ids])
     target = lambda e: e["criterion"].split(".")[1 if e["criterion"].startswith("beauty") else 0]
-    hit = np.array([[any(target(e) == k for e in first[i]["defects"]) for k in dims] for i in ids])
+    hit = np.array([[any(target(e) == k for e in people[i]["defects"]) for k in dims] for i in ids])
 
     def measure(name, b):
         x, h, m, t = X[name][b], X["human"][b], modified[b], hit[b]
@@ -147,17 +147,15 @@ def all_dimensions(ids, first, draws):
 
 
 def compare():
-    """Against the human scores before they were updated (../human_alignment), the same reference for every method. Overall: Spearman and original-vs-modified AUC of the mean of the five
-    dimensions. Per dimension: MAE over all diagrams and dimensions; off-target flags = on modified diagrams, how often
-    a dimension without an inserted error still scores below 8; dimension correlation = mean pairwise Spearman."""
-    import subprocess
+    """Against the human scores (../human_alignment/human_ratings.json). Overall: Spearman and original-vs-modified AUC of
+    the mean of the five dimensions. Per dimension: MAE over all diagrams and dimensions; off-target flags = on modified
+    diagrams, how often a dimension without an inserted error still scores below 8; dimension correlation = mean pairwise
+    Spearman."""
     from itertools import combinations
     import numpy as np
     from scipy.stats import spearmanr
     from sklearn.metrics import roc_auc_score
-    first = json.loads(subprocess.run(["git", "show", "9172728:experiments/human_alignment/human_ratings.json"], cwd=ROOT,
-                                      capture_output=True, text=True, check=True).stdout)["diagrams"]
-    first = {d["id"]: d for d in first}
+    people = {d["id"]: d for d in study()}
     ids = [d["id"] for d in study()]
     read = lambda i, name: json.load(open(RESULTS / i / f"{name}.json"))
 
@@ -168,14 +166,14 @@ def compare():
     five = {"checklist": checklist, "bare": lambda i, k: read(i, f"bare_{k}")["score"], "joint": lambda i, k: read(i, "joint")[k],
             "plain": lambda i, k: read(i, f"plain_{k}")["score"],
             "ours": lambda i, k: json.load(open(ROOT / "experiments" / "pipeline" / "results" / i / f"{k}.json"))["score"],
-            "human": lambda i, k: first[i]["scores"][k]}
+            "human": lambda i, k: people[i]["scores"][k]}
     X = {name: np.array([[f(i, k) for k in DIMS] for i in ids], dtype=float) for name, f in five.items()}
     clip = json.load(open(HERE / "clip_scores.json"))
     overall = {"clipscore": np.array([clip[i] for i in ids]), "holistic": np.array([read(i, "holistic")["score"] for i in ids], float),
                **{name: x.mean(1) for name, x in X.items()}}
     overall["checklist"] = np.array([10 * read(i, "checklist")["correctness"] for i in ids])
-    y = np.array([first[i]["label"] == "negative" for i in ids])
-    target = np.array([[any(e["criterion"].split(".")[0] == k for e in first[i]["defects"]) for k in DIMS] for i in ids])
+    y = np.array([people[i]["label"] == "negative" for i in ids])
+    target = np.array([[any(e["criterion"].split(".")[0] == k for e in people[i]["defects"]) for k in DIMS] for i in ids])
     h = overall["human"]
 
     def measure(name, b):
@@ -189,7 +187,7 @@ def compare():
 
     draws = np.random.default_rng(0).integers(0, len(ids), (400, len(ids)))
     ours = [measure("ours", b) for b in draws]
-    out = {"all_13": all_dimensions(ids, first, draws)}
+    out = {"all_13": all_dimensions(ids, people, draws)}
     for name in overall:
         r = {k: round(float(v), 3) for k, v in measure(name, np.arange(len(ids))).items()}
         if name not in ("ours", "human"):

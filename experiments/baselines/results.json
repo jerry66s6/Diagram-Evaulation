@@ -1,28 +1,28 @@
 {
  "all_13": {
   "ours": {
-   "spearman": 0.81,
-   "mae": 1.425,
+   "spearman": 0.813,
+   "mae": 1.363,
    "off_target": 0.438
   },
   "bare": {
-   "spearman": 0.81,
-   "mae": 1.628,
+   "spearman": 0.805,
+   "mae": 1.586,
    "off_target": 0.595
   },
   "human": {
    "spearman": 1.0,
    "mae": 0.0,
-   "off_target": 0.407
+   "off_target": 0.412
   },
   "bare_minus_ours_95": {
    "spearman": [
-    -0.032,
-    0.045
+    -0.047,
+    0.037
    ],
    "mae": [
-    0.102,
-    0.315
+    0.123,
+    0.328
    ],
    "off_target": [
     0.122,
@@ -32,52 +32,52 @@
   "per_dimension": {
    "layout": {
     "bare": {
-     "spearman": 0.695,
-     "mae": 2.26
+     "spearman": 0.716,
+     "mae": 2.18
     },
     "ours": {
-     "spearman": 0.615,
-     "mae": 1.55
+     "spearman": 0.645,
+     "mae": 1.39
     }
    },
    "connectivity": {
     "bare": {
-     "spearman": 0.729,
-     "mae": 1.26
+     "spearman": 0.737,
+     "mae": 1.18
     },
     "ours": {
-     "spearman": 0.543,
-     "mae": 1.56
+     "spearman": 0.609,
+     "mae": 1.34
     }
    },
    "presence": {
     "bare": {
-     "spearman": 0.582,
-     "mae": 1.33
+     "spearman": 0.613,
+     "mae": 1.17
     },
     "ours": {
-     "spearman": 0.766,
-     "mae": 0.74
+     "spearman": 0.793,
+     "mae": 0.58
     }
    },
    "details": {
     "bare": {
-     "spearman": 0.582,
-     "mae": 1.43
+     "spearman": 0.613,
+     "mae": 1.31
     },
     "ours": {
-     "spearman": 0.599,
-     "mae": 1.23
+     "spearman": 0.657,
+     "mae": 1.09
     }
    },
    "legibility": {
     "bare": {
-     "spearman": 0.658,
-     "mae": 1.71
+     "spearman": 0.703,
+     "mae": 1.6
     },
     "ours": {
-     "spearman": 0.736,
-     "mae": 1.39
+     "spearman": 0.802,
+     "mae": 1.26
     }
    },
    "centering": {
@@ -163,12 +163,12 @@
   }
  },
  "clipscore": {
-  "spearman": 0.174,
+  "spearman": 0.197,
   "auc": 0.538,
   "ours_minus_this_95": {
    "spearman": [
-    0.462,
-    0.841
+    0.46,
+    0.848
    ],
    "auc": [
     0.222,
@@ -177,12 +177,12 @@
   }
  },
  "holistic": {
-  "spearman": 0.821,
+  "spearman": 0.834,
   "auc": 0.862,
   "ours_minus_this_95": {
    "spearman": [
-    -0.062,
-    0.068
+    -0.033,
+    0.083
    ],
    "auc": [
     -0.058,
@@ -191,23 +191,23 @@
   }
  },
  "checklist": {
-  "spearman": 0.54,
+  "spearman": 0.552,
   "auc": 0.736,
-  "mae": 2.281,
+  "mae": 2.159,
   "off_target": 0.412,
   "dimension_correlation": 0.077,
   "ours_minus_this_95": {
    "spearman": [
-    0.143,
-    0.436
+    0.167,
+    0.448
    ],
    "auc": [
     0.031,
     0.227
    ],
    "mae": [
-    -1.201,
-    -0.813
+    -1.227,
+    -0.867
    ],
    "off_target": [
     -0.038,
@@ -220,23 +220,23 @@
   }
  },
  "bare": {
-  "spearman": 0.872,
+  "spearman": 0.885,
   "auc": 0.902,
-  "mae": 1.598,
+  "mae": 1.488,
   "off_target": 0.588,
   "dimension_correlation": 0.726,
   "ours_minus_this_95": {
    "spearman": [
-    -0.11,
-    0.008
+    -0.084,
+    0.021
    ],
    "auc": [
     -0.084,
     0.015
    ],
    "mae": [
-    -0.486,
-    -0.134
+    -0.506,
+    -0.216
    ],
    "off_target": [
     -0.218,
@@ -249,23 +249,23 @@
   }
  },
  "joint": {
-  "spearman": 0.889,
+  "spearman": 0.904,
   "auc": 0.915,
-  "mae": 1.436,
+  "mae": 1.31,
   "off_target": 0.616,
   "dimension_correlation": 0.696,
   "ours_minus_this_95": {
    "spearman": [
-    -0.135,
-    0.005
+    -0.118,
+    0.009
    ],
    "auc": [
     -0.097,
     0.005
    ],
    "mae": [
-    -0.312,
-    0.008
+    -0.342,
+    -0.03
    ],
    "off_target": [
     -0.235,
@@ -278,23 +278,23 @@
   }
  },
  "plain": {
-  "spearman": 0.855,
+  "spearman": 0.881,
   "auc": 0.858,
-  "mae": 1.312,
+  "mae": 1.146,
   "off_target": 0.429,
   "dimension_correlation": 0.292,
   "ours_minus_this_95": {
    "spearman": [
-    -0.082,
-    0.015
+    -0.073,
+    0.014
    ],
    "auc": [
     -0.021,
     0.05
    ],
    "mae": [
-    -0.11,
-    0.064
+    -0.102,
+    0.07
    ],
    "off_target": [
     -0.036,
@@ -307,9 +307,9 @@
   }
  },
  "ours": {
-  "spearman": 0.827,
+  "spearman": 0.856,
   "auc": 0.87,
-  "mae": 1.294,
+  "mae": 1.132,
   "off_target": 0.446,
   "dimension_correlation": 0.317
  },
@@ -317,7 +317,7 @@
   "spearman": 1.0,
   "auc": 0.949,
   "mae": 0.0,
-  "off_target": 0.446,
-  "dimension_correlation": 0.481
+  "off_target": 0.463,
+  "dimension_correlation": 0.488
  }
 }
