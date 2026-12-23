@@ -59,6 +59,13 @@ confident high confidence). They are also copied to `diagrams/spot_checked_good_
 `diagrams/spot_checked_good_images.zip`, to send as one file. Each folder has `good_images.csv` (who made the
 final call, caption, source, license, link). None of this is in git, like the rest of `diagrams/`.
 
+The dataset's `good_images.csv` also has what the judge wrote about each figure: `p_bad`, then `<dimension>_score` and
+`<dimension>_rationale` for all 13 dimensions, and `<dimension>_problems` for the five correctness ones (separated by
+` | `, empty if none). All scores are on the ten-point scale. The judge scored Color Consistency, Contrast, Style
+Uniformity and Resolution from 0 to 100, so 32 of those rationales mention a band such as "70-89". In 41 of the 14,404
+rationales the model went on with junk text after the last sentence; it is cut off there, and
+`../pipeline/dataset_judge_outputs.jsonl.gz` keeps the raw text.
+
 ```bash
 python3 experiments/spot_check/after_check.py   # needs review_export.csv, the site's CSV export ("Everything saved")
 ```
